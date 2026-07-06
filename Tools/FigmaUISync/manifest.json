@@ -1,0 +1,12 @@
+{
+  "name": "UI Sync (Unity NGUI ↔ Figma)",
+  "id": "ui-sync-ngui-figma",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "MVP: JSON 通过插件 UI 粘贴/复制，无需网络。后续 localhost 桥接再开放。"
+  }
+}

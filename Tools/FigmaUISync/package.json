@@ -1,0 +1,14 @@
+{
+  "name": "ui-sync-figma",
+  "version": "1.0.0",
+  "description": "Unity(NGUI) ↔ UI Schema ↔ Figma sync — Button MVP",
+  "scripts": {
+    "build": "esbuild code.ts --bundle --outfile=dist/code.js --target=es2017 --external:figma && esbuild ui.ts --bundle --outfile=dist/ui.js --target=es2017 && node build-ui.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "@types/figma": "^1.0.0",
+    "typescript": "^5.0.0"
+  }
+}

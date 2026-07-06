@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: Inter, sans-serif; margin: 8px; }
+    h3 { margin: 4px 0; }
+    textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
+    button { margin: 4px 4px 4px 0; padding: 6px 10px; }
+    .row { display: flex; gap: 8px; }
+    #json { height: 280px; }
+    #log { color: #555; font-size: 12px; min-height: 40px; }
+  </style>
+</head>
+<body>
+  <h3>UI Sync (Unity NGUI ↔ Figma)</h3>
+  <div class="row">
+    <button id="importBtn">Import JSON → Figma</button>
+    <button id="exportBtn">Export Selection → JSON</button>
+    <button id="pasteBtn">Paste</button>
+    <button id="copyBtn">Copy</button>
+  </div>
+  <textarea id="json" placeholder='粘贴 Unity 侧导出的 Schema JSON...'></textarea>
+  <div id="log"></div>
+  <!-- UI_SCRIPT: 构建期由 build-ui.js 把 dist/ui.js 内联到这里。
+       Figma UI iframe 无法加载相对路径外链脚本，必须内联。 -->
+</body>
+</html>

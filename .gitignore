@@ -1,0 +1,35 @@
+# UISync repo — 仅包含 C#/TS/skill 源码，排除所有导出产物与依赖
+
+# === 1. 默认排除根下所有内容（白名单模式）===
+/*
+!.gitignore
+
+# === 2. 白名单：UISync 工具三类源码目录 ===
+!Assets/
+!Assets/Editor/
+!Assets/Editor/UISync/
+!Assets/Editor/UISync/**
+
+!Tools/
+!Tools/FigmaUISync/
+!Tools/FigmaUISync/**
+
+!.claude/
+!.claude/skills/
+!.claude/skills/domain/
+!.claude/skills/domain/ui-sync/
+!.claude/skills/domain/ui-sync/**
+
+# === 3. 黑名单：白名单目录内必须排除的子项（后置覆盖白名单）===
+# Unity Editor UISync 导出产物（含项目美术 PNG，禁止外泄）
+Assets/Editor/UISync/Exports/
+Assets/Editor/UISync/Exports.meta
+# Figma 插件依赖与构建产物
+Tools/FigmaUISync/node_modules/
+Tools/FigmaUISync/dist/
+
+# === 4. 通用排除（保险）===
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
