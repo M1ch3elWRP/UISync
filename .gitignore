@@ -3,6 +3,8 @@
 # === 1. 默认排除根下所有内容（白名单模式）===
 /*
 !.gitignore
+!README.md
+!LICENSE
 
 # === 2. 白名单：UISync 工具三类源码目录 ===
 !Assets/
