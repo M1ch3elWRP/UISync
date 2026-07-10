@@ -29,7 +29,7 @@ namespace MLBB.UISync.Adapter.NGUI
         public object CreateImage(ImageNode node, object parentHandle, BuildCtx ctx)
         {
             var go = new GameObject(node.Name ?? "Image");
-            UISprite sprite = go.AddComponent<UISprite>();
+            UISprite sprite = AddSpriteComponent(go, node);
             WriteSpriteFields(sprite, node);
             NGUIFieldIO.WriteNodeBase(go, node, sprite);
             Attach(go, parentHandle);
@@ -58,7 +58,7 @@ namespace MLBB.UISync.Adapter.NGUI
             if (imgNode != null)
             {
                 UISprite sprite = go.GetComponent<UISprite>();
-                if (sprite == null) sprite = go.AddComponent<UISprite>();
+                if (sprite == null) sprite = AddSpriteComponent(go, imgNode);
                 WriteSpriteFields(sprite, imgNode);
                 NGUIFieldIO.WriteNodeBase(go, node, sprite);
                 return;
@@ -74,6 +74,24 @@ namespace MLBB.UISync.Adapter.NGUI
         }
 
         // ───────── widget 字段写入（CreateImage/CreateText 与 ApplyRootWidget 复用） ─────────
+
+        /// <summary>
+        /// 按 node.MirrorType 选择 AddComponent&lt;UISprite&gt; 还是 AddComponent&lt;UIMirrorSprite&gt;，
+        /// 并在镜像类型时写回 TypeMirror/ClipOff。不调用 WriteSpriteFields——基类字段仍由调用方
+        /// 显式调用 WriteSpriteFields 写入，职责分离，避免重复赋值。
+        /// </summary>
+        private static UISprite AddSpriteComponent(GameObject go, ImageNode node)
+        {
+            bool isMirror = !string.IsNullOrEmpty(node.MirrorType) && node.MirrorType != "Simple";
+            UISprite sprite = isMirror ? (UISprite)go.AddComponent<UIMirrorSprite>() : go.AddComponent<UISprite>();
+            if (isMirror)
+            {
+                var mirror = (UIMirrorSprite)sprite;
+                mirror.TypeMirror = (UIMirrorSprite.MirrorType)System.Enum.Parse(typeof(UIMirrorSprite.MirrorType), node.MirrorType);
+                mirror.ClipOff = node.MirrorClipOff;
+            }
+            return sprite;
+        }
 
         private static void WriteSpriteFields(UISprite sprite, ImageNode node)
         {

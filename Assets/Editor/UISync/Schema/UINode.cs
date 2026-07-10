@@ -49,8 +49,8 @@ namespace MLBB.UISync.Schema
         /// <summary>Y 缩放。</summary>
         [JsonProperty("scaleY")] public float ScaleY = 1f;
 
-        /// <summary>顶色/主色（NGUI UIWidget.mColor）。</summary>
-        [JsonProperty("color")] public SchemaColor Color = new SchemaColor(1f, 1f, 1f, 1f);
+        /// <summary>顶色/主色（NGUI UIWidget.mColor）。8 位 hex RRGGBBAA。</summary>
+        [JsonProperty("color")] public string Color = SchemaColor.White;
 
         /// <summary>是否可见（Unity activeSelf / Figma visible）。</summary>
         [JsonProperty("visible")] public bool Visible = true;

@@ -145,8 +145,12 @@ namespace MLBB.UISync.Adapter.NGUI
                     node.AtlasRef = AssetDatabase.AssetPathToGUID(path);
             }
 
-            // 九宫格边框（只读，来自 atlas UISpriteData；NGUI 存为四个独立 int：borderLeft/Bottom/Right/Top）
-            if (sp.type == UIBasicSprite.Type.Sliced && atlas != null && !string.IsNullOrEmpty(sp.spriteName))
+            // 九宫格边框（只读，来自 atlas UISpriteData；NGUI 存为四个独立 int：borderLeft/Bottom/Right/Top）。
+            // UIMirrorSprite（镜像切图）的九宫格与否不看 sp.type（该字段常年是 Simple），
+            // 而是看 TypeMirror 是否带 "Sliced" 前缀——两个独立维度，缺这个分支会导致镜像九宫格图
+            // 读不到 border（sp.type==Sliced 恒为 false）。
+            bool isSlicedMirror = sp is UIMirrorSprite ms && ms.TypeMirror.ToString().StartsWith("Sliced");
+            if ((sp.type == UIBasicSprite.Type.Sliced || isSlicedMirror) && atlas != null && !string.IsNullOrEmpty(sp.spriteName))
             {
                 UISpriteData sd = atlas.GetSprite(sp.spriteName);
                 if (sd != null)
@@ -167,11 +171,58 @@ namespace MLBB.UISync.Adapter.NGUI
                     if (!string.IsNullOrEmpty(absPath) && File.Exists(absPath))
                     {
                         byte[] bytes = File.ReadAllBytes(absPath);
+                        // NGUI mColor 是顶点色，渲染即逐像素乘法（含 alpha）：finalPixel = spritePixel * mColor，
+                        // 透明像素乘完仍透明。Figma 的 SOLID fill 会铺满整个节点矩形、无法按 IMAGE 层 alpha 裁剪，
+                        // 故非白 tint 直接烘焙进 PNG 像素（仅用于 Figma 显示），透明边缘保持透明。
+                        // node.Color 仍保留原始 tint（走 pluginData 无损回程），Unity 侧仍对原图集切图重放 mColor。
+                        bytes = BakeTintIntoPng(bytes, sp.color);
                         node.SpritePngData = System.Convert.ToBase64String(bytes);
                     }
                 }
             }
+
+            // 镜像切图（UIMirrorSprite : UISprite，GetComponent<UISprite> 探测路径天然能拿到实例）。
+            // TypeMirror/ClipOff 是公开属性，不用反射；null=普通 UISprite，非镜像。
+            if (sp is UIMirrorSprite mirror)
+            {
+                node.MirrorType = mirror.TypeMirror.ToString();
+                node.MirrorClipOff = mirror.ClipOff;
+            }
             return node;
+        }
+
+        /// <summary>
+        /// 把 NGUI 顶点色 tint 逐像素乘进 PNG（RGBA 全通道，尊重原图 alpha）。纯白 tint 直接返回原字节。
+        /// 仅供 Figma 显示还原 mColor 乘法效果，不改变 Unity 侧的原图集切图与 node.Color。
+        /// </summary>
+        private static byte[] BakeTintIntoPng(byte[] pngBytes, Color tint)
+        {
+            if (pngBytes == null || pngBytes.Length == 0) return pngBytes;
+            if (tint.r >= 0.999f && tint.g >= 0.999f && tint.b >= 0.999f && tint.a >= 0.999f)
+                return pngBytes;
+
+            Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!tex.LoadImage(pngBytes)) return pngBytes;
+                Color32[] px = tex.GetPixels32();
+                for (int i = 0; i < px.Length; i++)
+                {
+                    Color32 c = px[i];
+                    c.r = (byte)Mathf.RoundToInt(c.r * tint.r);
+                    c.g = (byte)Mathf.RoundToInt(c.g * tint.g);
+                    c.b = (byte)Mathf.RoundToInt(c.b * tint.b);
+                    c.a = (byte)Mathf.RoundToInt(c.a * tint.a);
+                    px[i] = c;
+                }
+                tex.SetPixels32(px);
+                tex.Apply(false);
+                return tex.EncodeToPNG();
+            }
+            finally
+            {
+                Object.DestroyImmediate(tex);
+            }
         }
 
         private static TextNode ReadText(UILabel lb)

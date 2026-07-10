@@ -95,11 +95,11 @@ namespace MLBB.UISync.Adapter.NGUI
 
                 JToken t;
                 if (props.TryGetValue("hoverColor", out t) && t != null)
-                    btn.hover = NGUIFieldIO.ToUnity(t.ToObject<SchemaColor>());
+                    btn.hover = NGUIFieldIO.ToUnity(t.ToObject<string>());
                 if (props.TryGetValue("pressedColor", out t) && t != null)
-                    btn.pressed = NGUIFieldIO.ToUnity(t.ToObject<SchemaColor>());
+                    btn.pressed = NGUIFieldIO.ToUnity(t.ToObject<string>());
                 if (props.TryGetValue("disabledColor", out t) && t != null)
-                    btn.disabledColor = NGUIFieldIO.ToUnity(t.ToObject<SchemaColor>());
+                    btn.disabledColor = NGUIFieldIO.ToUnity(t.ToObject<string>());
                 if (props.TryGetValue("duration", out t) && t != null)
                     btn.duration = (float)t;
                 if (props.TryGetValue("hoverSprite", out t) && t != null)

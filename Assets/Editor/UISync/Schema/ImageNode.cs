@@ -50,5 +50,20 @@ namespace MLBB.UISync.Schema
         /// </summary>
         [JsonProperty("border", NullValueHandling = NullValueHandling.Ignore)]
         public SchemaEdges? Border;
+
+        /// <summary>
+        /// 镜像类型（项目自定义 UIMirrorSprite.TypeMirror 枚举名，如 "SlicedRightSymmetrical"）。
+        /// null/未填=普通 UISprite，非镜像。取值集合见 UIMirrorSprite.MirrorType：
+        /// Simple/Quarter/RightSymmetrical/LeftSymmetrical/DownSymmetrical/UpSymmetrical/
+        /// SlicedQuarter/SlicedRightSymmetrical/SlicedLeftSymmetrical/SlicedDownSymmetrical/SlicedUpSymmetrical。
+        /// 是否九宫格由这个字段是否带 "Sliced" 前缀决定，与 <see cref="SpriteType"/>（UISprite.type）
+        /// 是相互独立的两个维度——UIMirrorSprite 的 type 字段常年是 Simple，九宫格与否只看这里。
+        /// </summary>
+        [JsonProperty("mirrorType", NullValueHandling = NullValueHandling.Ignore)]
+        public string MirrorType;
+
+        /// <summary>镜像采样偏移（UIMirrorSprite.ClipOff）。仅镜像模式下有意义，默认 0。</summary>
+        [JsonProperty("mirrorClipOff")]
+        public int MirrorClipOff;
     }
 }

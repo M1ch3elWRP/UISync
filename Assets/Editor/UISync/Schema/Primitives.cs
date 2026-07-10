@@ -17,20 +17,14 @@ namespace MLBB.UISync.Schema
     }
 
     /// <summary>
-    /// Schema 用的颜色结构（rgba，0..1）。不引用 UnityEngine.Color，保证 Schema
-    /// 与 Unity/Figma 双向解耦——这是「Schema 作为唯一数据标准」的前置条件。
+    /// 颜色：8 位 hex 字符串 RRGGBBAA（与 Unity Color32、Figma RGB 一一对应）。
+    /// 两边（C# / TS）统一用纯 string，不包 struct、不兼容旧 {r,g,b,a} 格式。
+    /// 默认白色 FFFFFFFF。
     /// </summary>
-    public struct SchemaColor
+    public static class SchemaColor
     {
-        [JsonProperty("r")] public float R;
-        [JsonProperty("g")] public float G;
-        [JsonProperty("b")] public float B;
-        [JsonProperty("a")] public float A;
-
-        public SchemaColor(float r, float g, float b, float a = 1f)
-        {
-            R = r; G = g; B = b; A = a;
-        }
+        public const string White = "FFFFFFFF";
+        public const string Black = "000000FF";
     }
 
     /// <summary>Schema 用的二维向量。同上，不依赖 UnityEngine.Vector2。</summary>

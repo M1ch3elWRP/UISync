@@ -32,7 +32,7 @@ namespace MLBB.UISync.Schema
         [JsonProperty("effectStyle")] public SchemaEffectStyle EffectStyle = SchemaEffectStyle.None;
 
         /// <summary>效果颜色。</summary>
-        [JsonProperty("effectColor")] public SchemaColor EffectColor = new SchemaColor(0f, 0f, 0f, 1f);
+        [JsonProperty("effectColor")] public string EffectColor = SchemaColor.Black;
 
         /// <summary>效果偏移（UILabel.mEffectDistance）。</summary>
         [JsonProperty("effectDistance")] public SchemaVec2 EffectDistance;
@@ -47,9 +47,9 @@ namespace MLBB.UISync.Schema
         [JsonProperty("applyGradient")] public bool ApplyGradient;
 
         /// <summary>渐变顶色。</summary>
-        [JsonProperty("gradientTop")] public SchemaColor GradientTop = new SchemaColor(1f, 1f, 1f, 1f);
+        [JsonProperty("gradientTop")] public string GradientTop = SchemaColor.White;
 
         /// <summary>渐变底色。</summary>
-        [JsonProperty("gradientBottom")] public SchemaColor GradientBottom = new SchemaColor(0f, 0f, 0f, 1f);
+        [JsonProperty("gradientBottom")] public string GradientBottom = SchemaColor.Black;
     }
 }

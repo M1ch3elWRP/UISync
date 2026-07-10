@@ -11,16 +11,42 @@ namespace MLBB.UISync.Adapter.NGUI
     /// </summary>
     internal static class NGUIFieldIO
     {
-        // ───────── 颜色 ─────────
+        // ───────── 颜色（hex RRGGBBAA ↔ UnityEngine.Color） ─────────
 
-        public static SchemaColor ToSchema(Color c)
+        public static string ToSchema(Color c)
         {
-            return new SchemaColor(c.r, c.g, c.b, c.a);
+            Color32 c32 = c;
+            return string.Format("{0:X2}{1:X2}{2:X2}{3:X2}", c32.r, c32.g, c32.b, c32.a);
         }
 
-        public static Color ToUnity(SchemaColor c)
+        public static Color ToUnity(string hex)
         {
-            return new Color(c.R, c.G, c.B, c.A);
+            if (string.IsNullOrEmpty(hex)) return Color.white;
+            if (hex.Length < 8)
+            {
+                if (hex.Length == 6) hex += "FF";
+                else return Color.white;
+            }
+            byte r = ParseHex(hex, 0);
+            byte g = ParseHex(hex, 2);
+            byte b = ParseHex(hex, 4);
+            byte a = ParseHex(hex, 6);
+            return new Color32(r, g, b, a);
+        }
+
+        private static byte ParseHex(string s, int start)
+        {
+            int hi = HexVal(s[start]);
+            int lo = HexVal(s[start + 1]);
+            return (byte)((hi << 4) | lo);
+        }
+
+        private static int HexVal(char ch)
+        {
+            if (ch >= '0' && ch <= '9') return ch - '0';
+            if (ch >= 'a' && ch <= 'f') return ch - 'a' + 10;
+            if (ch >= 'A' && ch <= 'F') return ch - 'A' + 10;
+            return 0;
         }
 
         // ───────── 枚举映射 ─────────

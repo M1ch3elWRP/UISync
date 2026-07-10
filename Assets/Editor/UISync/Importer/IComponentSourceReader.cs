@@ -28,7 +28,7 @@ namespace MLBB.UISync.Importer
         public float X, Y, RotationZ, ScaleX = 1f, ScaleY = 1f;
         public int Width, Height, Depth;
         public SchemaPivot Pivot;
-        public SchemaColor Color = new SchemaColor(1f, 1f, 1f, 1f);
+        public string Color = SchemaColor.White;
         public bool Visible = true;
 
         /// <summary>组件专属参数（由源侧 IComponentApplier.Read 填充）。</summary>
